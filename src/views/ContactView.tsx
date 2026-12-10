@@ -16,7 +16,10 @@ import type { Dictionary } from '@/lib/dictionary';
  */
 export function ContactView({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const address = `${RESTAURANT.street}, ${RESTAURANT.postalCode} ${RESTAURANT.city}`;
-  const route = `https://www.openstreetmap.org/directions?to=${encodeURIComponent(
+  /* Google Maps: khách bấm là mở thẳng app bản đồ quen thuộc trên máy họ.
+     Trước đây dùng OpenStreetMap — đúng về riêng tư nhưng người Berlin mở ra
+     thấy lạ, và trên điện thoại không nhảy sang app chỉ đường được. */
+  const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     `${RESTAURANT.name}, ${address}`,
   )}`;
 
@@ -44,14 +47,13 @@ export function ContactView({ locale, dict }: { locale: Locale; dict: Dictionary
                * send somebody to a locked door.
                */}
               {HOURS_SOURCES.map((source) => (
+                /* Nhãn nguồn ("Quelle Startseite"/"Quelle Kontaktseite") đã bỏ theo yêu cầu
+                   29/09. Hai khung giờ vẫn giữ cho tới khi quán xác nhận giờ thật — xem
+                   HOURS_SOURCES trong lib/restaurant.ts. */
                 <span key={source.id} className={styles.hoursRow}>
                   {formatSpan(source.opensMinute, source.closesMinute)}
-                  <a href={source.url} className={styles.source} target="_blank" rel="noreferrer noopener">
-                    {source.label}
-                  </a>
                 </span>
               ))}
-              <span className={styles.sub}>{dict.contact.hoursPending}</span>
             </Row>
 
             <Row icon={<PhoneIcon />} title={dict.contact.phone}>

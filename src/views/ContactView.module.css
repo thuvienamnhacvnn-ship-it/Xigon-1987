@@ -28,6 +28,11 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  /* Khung màn hình cao cố định: nội dung cột này dài hơn ô lưới thì trước đây
+     TRÀN ra ngoài và chồng lên đường kẻ của chân trang — nhìn như đường kẻ cắt
+     ngang hàng nút Anrufen/E-Mail/Route planen. Cho cột tự cuộn khi màn hình
+     thấp, đường kẻ không bao giờ bị đụng nữa. */
+  min-height: 0;
 }
 
 .title {
@@ -48,6 +53,14 @@
 }
 
 .rows {
+  /* CHỈ danh sách này cuộn khi màn hình thấp. Cho cả cột cuộn thì hàng nút
+     Anrufen/E-Mail/Route planen bị đẩy xuống dưới vùng cuộn, khách phải kéo mới
+     thấy; để nguyên không cuộn thì cột tràn ra và đè lên đường kẻ chân trang. */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   margin: 0.9rem 0 0;
   padding: 0;
   list-style: none;
@@ -244,6 +257,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: clamp(0.8rem, 0.4rem + 1.4vw, 2rem);
+  /* Chừa khoảng hở TRƯỚC đường kẻ: cột trái kết thúc bằng hàng nút Anrufen/
+     E-Mail/Route planen, không có margin thì viền trên của chân trang chạy sát
+     đáy nút, nhìn như đường kẻ cắt ngang nút. */
+  margin-top: clamp(1rem, 0.6rem + 1.2vw, 1.8rem);
   padding-top: clamp(0.8rem, 0.4rem + 1.2vw, 1.4rem);
   border-top: 1px solid var(--gold-hair);
 }
@@ -372,5 +389,37 @@
   .social a {
     justify-content: center;
     min-width: 40px;
+  }
+}
+
+/* ---------- màn hình không cao (đa số laptop) ----------
+   Khung màn hình cao cố định nên nội dung cột trái phải VỪA, không thì danh sách
+   phải cuộn và cắt ngang dòng điện thoại. Siết nhẹ khoảng cách đứng là đủ chỗ. */
+@media (max-height: 1000px) {
+  .lede {
+    margin-top: 0.45rem;
+  }
+
+  .rows {
+    margin-top: 0.55rem;
+  }
+
+  .row {
+    padding: 0.32rem 0;
+  }
+
+  /* Hàng cuối không cần viền dưới — ngay bên dưới đã là hàng nút. */
+  .row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .rowIcon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .actions {
+    margin-top: 0.7rem;
   }
 }

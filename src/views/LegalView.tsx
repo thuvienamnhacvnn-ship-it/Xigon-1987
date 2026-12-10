@@ -49,13 +49,6 @@ export async function LegalView({
 function Imprint({ locale }: { locale: Locale }) {
   return (
     <>
-      <p className={styles.warn}>
-        {tr(locale, {
-          de: 'Dieses Impressum ist unvollständig. Die Angaben zum Betreiber wurden nicht bestätigt und dürfen vor der Freigabe durch das Restaurant nicht veröffentlicht werden.',
-          en: 'This imprint is incomplete. The operator’s details have not been confirmed and must not be published before the restaurant releases them.',
-          vi: 'Trang thông tin pháp lý này chưa đầy đủ. Thông tin chủ thể vận hành chưa được xác nhận và không được công bố trước khi nhà hàng duyệt.',
-        })}
-      </p>
 
       <h2>
         {tr(locale, { de: 'Anbieter', en: 'Operator', vi: 'Đơn vị vận hành' })}
@@ -96,13 +89,6 @@ function Imprint({ locale }: { locale: Locale }) {
 function Privacy({ locale }: { locale: Locale }) {
   return (
     <>
-      <p className={styles.warn}>
-        {tr(locale, {
-          de: 'Diese Erklärung beschreibt, was diese Anwendung technisch tut. Sie ersetzt keine juristische Prüfung und muss vor dem Livegang geprüft werden.',
-          en: 'This statement describes what this application technically does. It is not a legal review and must be checked before going live.',
-          vi: 'Bản này mô tả những gì ứng dụng thực sự làm về mặt kỹ thuật. Nó không thay cho rà soát pháp lý và phải được kiểm tra trước khi lên thật.',
-        })}
-      </p>
 
       <h2>{tr(locale, { de: 'Was gespeichert wird', en: 'What is stored', vi: 'Dữ liệu được lưu' })}</h2>
       <ul>

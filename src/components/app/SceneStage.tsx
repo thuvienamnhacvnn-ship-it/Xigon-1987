@@ -5,6 +5,7 @@ import { useSyncExternalStore } from 'react';
 import styles from './SceneStage.module.css';
 import { SCENES, getRoom, send, setRoom, subscribe } from './room';
 import { hrefFor, type Locale } from '@/lib/i18n';
+import { RESTAURANT } from '@/lib/restaurant';
 import type { Dictionary } from '@/lib/dictionary';
 
 /**
@@ -65,7 +66,7 @@ export function SceneStage({ locale, dict }: { locale: Locale; dict: Dictionary 
       <div className={styles.rail}>
         <a
           className={styles.railButton}
-          href="https://www.instagram.com/xigon1987/"
+          href={RESTAURANT.instagram}
           target="_blank"
           rel="noreferrer noopener"
           aria-label="Instagram"
@@ -74,7 +75,7 @@ export function SceneStage({ locale, dict }: { locale: Locale; dict: Dictionary 
         </a>
         <a
           className={styles.railButton}
-          href="https://www.facebook.com/xigon1987/"
+          href={RESTAURANT.facebook}
           target="_blank"
           rel="noreferrer noopener"
           aria-label="Facebook"

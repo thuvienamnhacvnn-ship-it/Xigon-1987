@@ -53,7 +53,7 @@ export function MapCard({ dict }: { dict: Dictionary }) {
         </p>
         <a
           className="btn btn--sm"
-          href={`https://www.openstreetmap.org/search?query=${mapsQuery()}`}
+          href={`https://www.google.com/maps/dir/?api=1&destination=${mapsQuery()}`}
           target="_blank"
           rel="noreferrer noopener"
         >

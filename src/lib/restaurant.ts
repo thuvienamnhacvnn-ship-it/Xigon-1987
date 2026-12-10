@@ -24,7 +24,7 @@ export const RESTAURANT = {
   email: 'xigon1987@gmail.com',
   eventEmail: '1987@xigon.berlin',
 
-  instagram: 'https://instagram.com/1987xigon',
+  instagram: 'https://www.instagram.com/1987xigon',
   facebook: 'https://www.facebook.com/1987xigon',
   tiktok: null as string | null,
   whatsapp: null as string | null,

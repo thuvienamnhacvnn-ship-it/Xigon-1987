@@ -24,7 +24,7 @@ mkdirSync(OUT, { recursive: true });
  * answer.
  */
 const ADDRESS = 'XIGON 1987, Nürnberger Str. 46, 10789 Berlin';
-const ROUTE = `https://www.openstreetmap.org/directions?to=${encodeURIComponent(ADDRESS)}`;
+const ROUTE = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 
 const svg = await QRCode.toString(ROUTE, {
   type: 'svg',
