@@ -31,7 +31,7 @@ export async function notifyNewReservation(b: Booking): Promise<void> {
     console.warn('[notify] SMTP_USER/SMTP_PASS chưa đặt — không gửi mail đặt bàn', b.reference);
     return;
   }
-  const to = process.env.RESERVATION_NOTIFY_TO || RESTAURANT.email;
+  const to = process.env.RESERVATION_NOTIFY_TO || 'xigon1987@gmail.com';
   try {
     const transport = nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'smtp.gmail.com',

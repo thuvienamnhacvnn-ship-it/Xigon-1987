@@ -21,7 +21,7 @@ export const RESTAURANT = {
   transit: 'U-Bhf Augsburger Straße',
 
   phone: '+49 30 21962569',
-  email: 'xigon1987@gmail.com',
+  email: '1987xigon.contact@gmail.com',
   eventEmail: '1987@xigon.berlin',
 
   instagram: 'https://www.instagram.com/1987xigon',
