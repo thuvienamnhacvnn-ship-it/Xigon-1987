@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyNewReservation } from './notify';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
@@ -141,6 +142,19 @@ export async function confirmReservationAction(input: unknown): Promise<ReserveR
 
   const result = await confirmReservation({ ...parsed.data, autoConfirm: flags.reservationAutoConfirm });
   if (!result.ok) return { ok: false, reason: result.reason };
+
+  await notifyNewReservation({
+    reference: result.reference,
+    status: result.status,
+    date: result.date,
+    minute: result.minute,
+    partySize: result.partySize,
+    name: parsed.data.name,
+    email: parsed.data.email,
+    phone: parsed.data.phone,
+    occasion: parsed.data.occasion,
+    note: parsed.data.note,
+  });
 
   // Outside any try/catch: redirect works by throwing.
   redirect(hrefFor(parsed.data.locale, 'reservation', { token: result.token }));
